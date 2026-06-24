@@ -16,16 +16,29 @@ const StateManagement = () => {
     }
     console.log(count);
 
+
+    // Todo States  
     const [name, setName] = useState('');
     const [date, setDate] = useState('');
     const [todoItems, setTodoItems] = useState([]);
 
     function handleTodo() {
+        if(!name || !date) {
+            alert("All fields are Required!");
+            return
+        }
+
         setTodoItems([...todoItems, {name, date}]);
         setName('');
         setDate('');
     }
-    console.log(todoItems);
+    // console.log(todoItems);
+
+    function removeItem(index) {        
+        const delItem = [...todoItems];
+        delItem.splice(index, 1);
+        setTodoItems(delItem);
+    }
 
    
   return (
@@ -39,22 +52,25 @@ const StateManagement = () => {
             <button onClick={increament} className='px-2 border-2 border-black text-3xl cursor-pointer'> + </button>
         </div>
 
-        <div className='w-full flex justify-center items-center flex-col p-3 border-2'>
-            <form className='flex justify-between gap-4'>
-                <input type='text' placeholder='Enter Your Name' className='min-w-9/12 py-1.5 px-3 text-lg border-2 border-black'
-                       value={name} onChange={(e) => {setName(e.target.value)}} />
-                <input type='date' placeholder='Enter Date' className='py-1.5 px-2 text-lg border-2 border-black'
-                       value={date} />
-                <button className='py-1.5 px-2.5 bg-green-500 text-white border-2 border-black cursor-pointer'
-                        onClick={handleTodo}
-                >Submit</button>  
-            </form>
 
-            <div className='flex justify-center items-center flex-col'>
-                {todoItems.map((index, item) => (
-                    <div className='flex justify-around gap-2 p-1' key={index}>    
-                        <h3>{item.name}</h3>
-                        <p>{item.date}</p>
+        {/* Todo App */}
+            <h1 className='text-4xl mt-5 mb-2'>Todo App</h1>
+        <div className='w-full h-[50vh] flex justify-center flex-col p-3 border-2'>
+
+            <div className='flex justify-between gap-4' >
+                <input type='text' placeholder='Enter Your Name' className='w-9/12 py-1.5 px-3 text-lg border-2 border-black rounded-xl' value={name} onChange={(e) => {setName(e.target.value)}} />
+                <input type='date' placeholder='Enter Date' className='py-1.5 px-2 text-lg border-2 border-black rounded-xl' value={date} onChange={(e) => {setDate(e.target.value)} }/>
+                <button className='py-1.5 px-2.5 bg-green-500 text-white border-2 border-black cursor-pointer rounded-xl'
+                        onClick={handleTodo}>  Submit  </button>  
+            </div>
+
+
+            <div className='w-full flex justify-between items-center flex-col p-3'>
+                {todoItems.map((item, index) => (
+                    <div className='w-full flex justify-around items-center gap-2 p-1 border-2 border-black' key={index}>    
+                        <h3 className='text-lg font-bold w-2/4 bg-blue-100 text-center p-1'>{item.name}</h3>
+                        <p className='text-lg font-bold w-2/4 bg-blue-100 text-center p-1'>{item.date}</p>
+                        <button className='py-1.5 px-2.5 border-2 border-black bg-red-500 text-white rounded-xl font-bold cursor-pointer' onClick={() => removeItem(index)}>Delete</button>
                     </div>    
                 ))}
             </div>

@@ -1,6 +1,13 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
+import { LearnContext } from './3-useContext';
 
 const StateManagement = () => {
+
+    // Importing Values/States & Functions From useContext.
+    const {name, setName, setDate, date, todoItems, handleTodo, removeItem} = useContext(LearnContext);
+
+
+    //Counter
     const [count, setCount] = useState(0);
 
     function increament() {
@@ -14,31 +21,34 @@ const StateManagement = () => {
             setCount(0);
         }
     }
-    console.log(count);
+    // console.log(count);
 
 
-    // Todo States  
-    const [name, setName] = useState('');
-    const [date, setDate] = useState('');
-    const [todoItems, setTodoItems] = useState([]);
+    // // Todo States  
+    // const [name, setName] = useState('');
+    // const [date, setDate] = useState('');
+    // const [todoItems, setTodoItems] = useState([]);
 
-    function handleTodo() {
-        if(!name || !date) {
-            alert("All fields are Required!");
-            return
-        }
+    // function handleTodo() {
+    //     if(!name || !date) {
+    //         alert("All fields are Required!");
+    //         return
+    //     }
 
-        setTodoItems([...todoItems, {name, date}]);
-        setName('');
-        setDate('');
-    }
-    // console.log(todoItems);
+    //     // setTodoItems([...todoItems, {name, date}]);
+    //             // OR
+    //     setTodoItems((currValue) => [ ...currValue, {name, date} ]);   //Best when multiple States are updating.
 
-    function removeItem(index) {        
-        const delItem = [...todoItems];
-        delItem.splice(index, 1);
-        setTodoItems(delItem);
-    }
+    //     setName('');
+    //     setDate('');
+    // }
+    // // console.log(todoItems);
+
+    // function removeItem(index) {        
+    //     const delItem = [...todoItems];
+    //     delItem.splice(index, 1);
+    //     setTodoItems(delItem);
+    // }
 
    
   return (
@@ -59,11 +69,16 @@ const StateManagement = () => {
 
             <div className='flex justify-between gap-4' >
                 <input type='text' placeholder='Enter Your Name' className='w-9/12 py-1.5 px-3 text-lg border-2 border-black rounded-xl' value={name} onChange={(e) => {setName(e.target.value)}} />
+
                 <input type='date' placeholder='Enter Date' className='py-1.5 px-2 text-lg border-2 border-black rounded-xl' value={date} onChange={(e) => {setDate(e.target.value)} }/>
                 <button className='py-1.5 px-2.5 bg-green-500 text-white border-2 border-black cursor-pointer rounded-xl'
                         onClick={handleTodo}>  Submit  </button>  
             </div>
 
+
+            {todoItems.length === 0 &&  
+                <h1 className='text-2xl mt-10 mb-2 text-center'> No item is added to Todo. </h1>
+            }
 
             <div className='w-full flex justify-between items-center flex-col p-3'>
                 {todoItems.map((item, index) => (
@@ -74,6 +89,8 @@ const StateManagement = () => {
                     </div>    
                 ))}
             </div>
+           
+               
 
         </div>
 

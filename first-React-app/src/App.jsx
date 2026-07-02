@@ -8,10 +8,12 @@ import Props from './Topics/3Props/data';
 import Container from './Topics/3Props/ChildProps/Container';
 import HandlingEvents from './Topics/4HandlingEvents';
 import StateManagement from './Topics/5Hooks/1-StateManagement';
+import UseRefHook from './Topics/5Hooks/2-useRef';
+import LearnUseContext from './Topics/5Hooks/3-useContext';
 
 
 function App() {
-    let groceryList = ['Salt', 'Oil', 'Rice', 'Wheat Floor', 'Soyabean'];
+    // let groceryList = ['Salt', 'Oil', 'Rice', 'Wheat Floor', 'Soyabean'];
 
  
   return (
@@ -36,7 +38,12 @@ function App() {
           {/* <HandlingEvents groceryItems={groceryList}/> */}
 
           {/* Hooks => */}
-          <StateManagement />
+
+          <LearnUseContext>
+            <StateManagement />
+          </LearnUseContext>
+      
+          {/* <UseRefHook /> */}
 
     </div> 
   )

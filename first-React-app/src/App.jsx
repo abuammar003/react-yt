@@ -7,14 +7,15 @@ import ConditionalRendering from './Topics/2ConditionalRendering';
 import Props from './Topics/3Props/data';
 import Container from './Topics/3Props/ChildProps/Container';
 import HandlingEvents from './Topics/4HandlingEvents';
+
 import StateManagement from './Topics/5Hooks/1-StateManagement';
 import UseRefHook from './Topics/5Hooks/2-useRef';
-import LearnUseContext from './Topics/5Hooks/3-useContext';
+import LearnUseContext from './Topics/5Hooks/3-useContext';   //Importing Context API
 
 
 function App() {
     // let groceryList = ['Salt', 'Oil', 'Rice', 'Wheat Floor', 'Soyabean'];
-
+ 
  
   return (
     <div> 
@@ -29,6 +30,7 @@ function App() {
             {/* <Todo /> */}
 
 
+
         {/* Topics Which Learn in this Course */}
           {/* <Mapmethod /> */}
           {/* <ConditionalRendering /> */}
@@ -36,6 +38,8 @@ function App() {
           {/* <Props /> */}
           {/* <Container /> */}
           {/* <HandlingEvents groceryItems={groceryList}/> */}
+
+
 
           {/* Hooks => */}
 

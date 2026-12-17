@@ -1,5 +1,7 @@
 import React, { useContext, useState } from 'react'
 import { LearnContext } from './3-useContext';
+import { MdOutlineDeleteForever } from "react-icons/md";
+
 
 const StateManagement = () => {
 
@@ -85,7 +87,9 @@ const StateManagement = () => {
                     <div className='w-full flex justify-around items-center gap-2 p-1 border-2 border-black' key={index}>    
                         <h3 className='text-lg font-bold w-2/4 bg-blue-100 text-center p-1'>{item.name}</h3>
                         <p className='text-lg font-bold w-2/4 bg-blue-100 text-center p-1'>{item.date}</p>
-                        <button className='py-1.5 px-2.5 border-2 border-black bg-red-500 text-white rounded-xl font-bold cursor-pointer' onClick={() => removeItem(index)}>Delete</button>
+                        <button className='py-1.5 px-2.5 border-2 border-black bg-red-500 text-white rounded-xl font-bold cursor-pointer' onClick={() => removeItem(index)}>
+                            <MdOutlineDeleteForever />
+                        </button>
                     </div>    
                 ))}
             </div>
